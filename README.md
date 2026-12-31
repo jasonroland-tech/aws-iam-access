@@ -2,7 +2,7 @@
 
 > **Loom walkthrough:** _link coming soon_ · **Status:** built and tested
 
-**AWS Lab 6 of the Lakeview Health cloud engineering series.**
+**Lab 6 of 6 in my AWS Cloud Engineering Projects.**
 
 Lakeview Health staff share one AWS login, and servers use access keys saved in files. Nobody can say who did what. This lab gives each person their own user, gives servers a role instead of keys, limits one bucket with a custom policy, and turns on MFA. A short Python section covers the scripting basics behind access automation.
 
@@ -98,7 +98,7 @@ See [LAB-GUIDE.md](LAB-GUIDE.md). Built on [aws-landing-zone](https://github.com
 
 ---
 
-## Lakeview Health cloud engineering series
+## AWS Cloud Engineering Projects
 
 | # | Project | Focus |
 | --- | --- | --- |
