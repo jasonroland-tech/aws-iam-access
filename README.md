@@ -89,7 +89,7 @@ Redacted: account ID, bucket name and host names.
 
 ## Engineering standards
 
-- **Every push:** the policy file is checked for valid JSON and wildcards, and every Python script is run and its output compared, and a Trivy scan for misconfigurations and committed secrets.
+- **Every push:** the policy file is checked for valid JSON and wildcards, and every Python script is run and its output compared, and a Trivy scan for misconfigurations and committed secrets, published to the repo's Security tab.
 - **Changes go through pull requests** with a template (what and why, testing, risk and rollback, security impact) and a CODEOWNERS file.
 
 ## Run it
