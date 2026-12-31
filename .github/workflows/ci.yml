@@ -1,0 +1,37 @@
+name: ci
+# Checks the policy file and runs every Python script. It never logs in to AWS.
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Valid JSON
+        run: jq . policies/*.json
+      - name: No statement allows every action or every resource
+        run: |
+          jq -e '[.Statement[] | (.Action, .Resource) | if type == "array" then .[] else . end] | all(. != "*" and . != "s3:*")' policies/*.json
+
+  python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run each script and compare the output
+        run: |
+          check() { echo "$1"; test "$1" = "$2"; }
+          python3 step1.py
+          check "$(python3 step2.py)" "Jason 30 True"
+          python3 step3.py
+          check "$(echo 5 | python3 step4.py)" "Enter a number: Positive"
+          check "$(echo -5 | python3 step4.py)" "Enter a number: Negative"
+          check "$(echo 0 | python3 step4.py)" "Enter a number: Zero"
+          check "$(python3 step5.py | tail -1)" "5"
+          check "$(python3 step6.py)" "8"
+          check "$(python3 main.py)" "Hello, Jason"
